@@ -17,7 +17,7 @@ class ProductModel extends BaseModel {
             'name' => $name,
             'price' => $price,
             'description' => $desc,
-            'content' => $content, // Trường nội dung dài (HTML)
+            'content' => $content,
             'image' => $image
         ];
         return $this->create($this->table, $data);
@@ -38,12 +38,44 @@ class ProductModel extends BaseModel {
         return $this->delete($this->table, $id);
     }
 
+    // --- TÌM KIẾM & PHÂN TRANG SẢN PHẨM (N2 NGUYỄN HỒNG SƠN) ---
+    public function searchProducts($keyword, $minPrice, $maxPrice, $page) {
+        $conditions = [];
+        $params = [];
+        if ($keyword !== '') {
+            $conditions[] = "name LIKE :keyword ESCAPE '!'";
+            $params['keyword'] = '%' . strtr($keyword, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+        }
+        if ($minPrice !== null) {
+            $conditions[] = 'price >= :min_price';
+            $params['min_price'] = $minPrice;
+        }
+        if ($maxPrice !== null) {
+            $conditions[] = 'price <= :max_price';
+            $params['max_price'] = $maxPrice;
+        }
+
+        $where = $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '';
+        $limit = 8;
+        $total = (int) $this->query("SELECT COUNT(*) FROM products$where", $params)->fetchColumn();
+        $totalPages = (int) ceil($total / $limit);
+        $currentPage = min($page, max(1, $totalPages));
+        $offset = ($currentPage - 1) * $limit;
+        $products = $this->query(
+            "SELECT * FROM products$where ORDER BY id LIMIT $limit OFFSET $offset",
+            $params
+        )->fetchAll(PDO::FETCH_ASSOC);
+
+        return ['data' => $products, 'total_pages' => $totalPages, 'current_page' => $currentPage];
+    }
+
+    // Backward compatibility cho hàm searchProduct đơn giản
     public function searchProduct($keyword) {
         $sql = "SELECT * FROM $this->table WHERE name LIKE :keyword";
         return $this->query($sql, ['keyword' => "%$keyword%"])->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // --- CÁC HÀM QUẢN LÝ TỒN KHO & NHẬP HÀNG (F11 - N5 HÙNG DŨNG) ---
+    // --- CÁC HÀM QUẢN LÝ TỒN KHO & NHẬP HÀNG (F11 - N5 VÕ HÙNG DŨNG) ---
 
     // 1. Thống kê tổng hợp số lượng tồn kho (Hàm tổng hợp Aggregate)
     public function getInventorySummary() {
@@ -89,7 +121,7 @@ class ProductModel extends BaseModel {
         return $this->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // 3. Thực hiện nhập hàng: Cập nhật tồn kho và lưu lịch sử bằng Transaction
+    // 4. Thực hiện nhập hàng: Cập nhật tồn kho và lưu lịch sử bằng Transaction
     public function importStock($product_id, $quantity, $import_price, $supplier, $note, $created_by = 1) {
         try {
             $this->conn->beginTransaction();

@@ -10,7 +10,7 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
 * **Xác thực người dùng:** Đăng ký, Đăng nhập, Đổi mật khẩu, Cập nhật hồ sơ & Upload Avatar cá nhân.
 * **Mua sắm:** Xem danh sách sản phẩm, Tìm kiếm sản phẩm, Phân trang, Xem chi tiết sản phẩm.
 * **Giỏ hàng & Thanh toán:** Thêm/sửa/xóa sản phẩm trong giỏ hàng, đặt hàng.
-* **Tin tức & Tương tác:** Đọc tin tức công nghệ (có phân trang & tìm kiếm), bình luận dưới bài viết.
+* **Tin tức & Tương tác:** Đọc tin tức sống xanh, môi trường (có phân trang & tìm kiếm), bình luận dưới bài viết.
 * **Hỗ trợ khách hàng:** Xem trang Giới thiệu, Hỏi đáp (FAQ) dạng Accordion, Gửi form Liên hệ.
 
 ### Dành cho Quản trị viên (Admin)
@@ -66,7 +66,7 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
   * Email: `admin@gmail.com`
   * Mật khẩu: `123456`
 * **Quyền User:**
-  * Email: `user@gmail.com`
+  * Email: `khach@gmail.com`
   * Mật khẩu: `123456`
 
 ---
@@ -74,7 +74,7 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
 ## Cấu trúc Thư mục (Folder Structure)
 
 ```text
-/techstore
+/The-Greenmart-Vietnam (hoặc /BTL_DBMS)
 │
 ├── assets/           # Chứa CSS, JS, Fonts và thư mục uploads (ảnh sản phẩm, avatar)
 ├── config/           # Chứa file kết nối Database (database.php)
@@ -84,6 +84,13 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
 │   ├── admin/        # Giao diện trang quản trị
 │   ├── client/       # Giao diện trang khách hàng
 │   └── layouts/      # Header và Footer dùng chung
+│
+├── experiments/      # Chứa toàn bộ 5 chuyên đề thực nghiệm đối chứng CSDL (MySQL vs Neo4j)
+│   ├── S01_storage_tests/          # N1: Lưu trữ và Quản lý dữ liệu (InnoDB Page 16KB vs Neo4j Record Store)
+│   ├── S02_indexing_tests/         # N2: Chỉ mục (B+Tree Range Scan vs Neo4j Range Index)
+│   ├── S03_transaction_tests/      # N3: Giao dịch ACID (Commit, Rollback lỗi, Hủy đơn hoàn kho)
+│   ├── S04_query_processing_tests/ # N4: Xử lý truy vấn & Gợi ý sản phẩm đồ thị (Graph Recommendation)
+│   └── S05_concurrency_tests/      # N5: Điều khiển tương tranh (Race Condition vs Pessimistic/Node Lock)
 │
 ├── index.php         # Entry point (Router chính của ứng dụng)
 └── database.sql     # File xuất Database để import

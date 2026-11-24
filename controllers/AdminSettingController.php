@@ -45,16 +45,16 @@ class AdminSettingController extends BaseController {
                 if (in_array($key, ['site_logo', 'page_about_image', 'page_home_banner'])) continue; 
 
                 $sql = "INSERT INTO settings (config_key, config_value) VALUES (:key, :value) 
-                        ON DUPLICATE KEY UPDATE config_value = :value";
+                        ON DUPLICATE KEY UPDATE config_value = VALUES(config_value)";
                 $this->model->query($sql, ['value' => trim($value), 'key' => $key]);
             }
             
             // Lưu tên file ảnh vào DB
-            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('site_logo', :val) ON DUPLICATE KEY UPDATE config_value = :val", ['val' => $logoName]);
-            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('page_about_image', :val) ON DUPLICATE KEY UPDATE config_value = :val", ['val' => $aboutImageName]);
+            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('site_logo', :val) ON DUPLICATE KEY UPDATE config_value = VALUES(config_value)", ['val' => $logoName]);
+            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('page_about_image', :val) ON DUPLICATE KEY UPDATE config_value = VALUES(config_value)", ['val' => $aboutImageName]);
             
             // Lưu Banner mới
-            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('page_home_banner', :val) ON DUPLICATE KEY UPDATE config_value = :val", ['val' => $bannerName]);
+            $this->model->query("INSERT INTO settings (config_key, config_value) VALUES ('page_home_banner', :val) ON DUPLICATE KEY UPDATE config_value = VALUES(config_value)", ['val' => $bannerName]);
             
             header("Location: index.php?controller=adminSetting&action=index");
         }

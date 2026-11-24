@@ -1,10 +1,14 @@
 <?php
+require_once './models/OrderModel.php';
+
 class AdminOrderController extends BaseController {
     private $model;
+    private $orderModel;
 
     public function __construct() {
         $this->checkAdmin();
         $this->model = new BaseModel();
+        $this->orderModel = new OrderModel();
     }
 
     // Danh sách đơn hàng
@@ -40,16 +44,42 @@ class AdminOrderController extends BaseController {
         $this->view('admin/orders/detail', ['order' => $order, 'details' => $details]);
     }
 
-    // Cập nhật trạng thái (Pending -> Completed...)
+    // Cập nhật trạng thái (Pending -> Completed, Cancelled...)
     public function updateStatus() {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $id = $_POST['order_id'];
-            $status = $_POST['status'];
+            $id = (int)$_POST['order_id'];
+            $newStatus = $_POST['status'] ?? '';
             
-            $sql = "UPDATE orders SET status = :status WHERE id = :id";
-            $this->model->query($sql, ['status' => $status, 'id' => $id]);
+            // Lấy trạng thái hiện tại của đơn hàng
+            $currentOrder = $this->model->query("SELECT status FROM orders WHERE id = :id", ['id' => $id])->fetch(PDO::FETCH_ASSOC);
+            if (!$currentOrder) {
+                echo "<script>alert('Đơn hàng không tồn tại!'); window.location.href='index.php?controller=adminOrder&action=index';</script>";
+                return;
+            }
+
+            $currentStatus = $currentOrder['status'];
+
+            // Chặn không cho đổi trạng thái đơn hàng một khi đã bị cancelled (vì tồn kho đã được hoàn)
+            if ($currentStatus === 'cancelled') {
+                echo "<script>alert('Đơn hàng đã bị hủy và hoàn tồn kho, không thể chuyển sang trạng thái khác!'); window.location.href='index.php?controller=adminOrder&action=detail&id=$id';</script>";
+                return;
+            }
+
+            if ($newStatus === 'cancelled') {
+                // Hủy đơn qua Transaction hoàn tồn kho và kiểm tra kết quả
+                $success = $this->orderModel->cancelOrder($id);
+                if (!$success) {
+                    $err = $this->orderModel->getLastError() ?: 'Không thể hủy đơn hàng này!';
+                    echo "<script>alert('Lỗi: " . addslashes($err) . "'); window.location.href='index.php?controller=adminOrder&action=detail&id=$id';</script>";
+                    return;
+                }
+            } else {
+                $sql = "UPDATE orders SET status = :status WHERE id = :id";
+                $this->model->query($sql, ['status' => $newStatus, 'id' => $id]);
+            }
             
             header("Location: index.php?controller=adminOrder&action=detail&id=$id");
+            exit();
         }
     }
 }

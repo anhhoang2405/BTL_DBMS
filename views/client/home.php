@@ -40,9 +40,20 @@
                             <?php echo $p['name']; ?>
                         </a>
                     </h5>
-                    <p class="text-price mb-2"><?php echo number_format($p['price']); ?>₫</p>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <p class="text-price mb-0"><?php echo number_format($p['price']); ?>₫</p>
+                        <?php if (($p['stock_quantity'] ?? 0) > 0): ?>
+                            <span class="badge bg-light text-success border border-success" title="Số lượng còn trong kho">Kho: <?php echo $p['stock_quantity']; ?></span>
+                        <?php else: ?>
+                            <span class="badge bg-danger">Hết hàng</span>
+                        <?php endif; ?>
+                    </div>
                     <div class="mt-auto d-flex gap-2">
-                        <a href="index.php?controller=cart&action=add&id=<?php echo $p['id']; ?>" class="btn btn-sm btn-green flex-fill">Thêm vào giỏ</a>
+                        <?php if (($p['stock_quantity'] ?? 0) > 0): ?>
+                            <a href="index.php?controller=cart&action=add&id=<?php echo $p['id']; ?>" class="btn btn-sm btn-green flex-fill">Thêm vào giỏ</a>
+                        <?php else: ?>
+                            <button class="btn btn-sm btn-secondary flex-fill" disabled>Hết hàng</button>
+                        <?php endif; ?>
                         <a href="index.php?controller=product&action=detail&id=<?php echo $p['id']; ?>" class="btn btn-sm btn-outline-secondary flex-fill">Chi tiết</a>
                     </div>
                 </div>

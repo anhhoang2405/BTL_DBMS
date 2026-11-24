@@ -156,31 +156,32 @@ class AuthController extends BaseController {
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $id = $_SESSION['user']['id'];
-            $current_pass = $_POST['current_password'];
-            $new_pass = $_POST['new_password'];
-            $confirm_pass = $_POST['confirm_password'];
-
-            echo "DEBUG: Đang xử lý đổi mật khẩu...<br>";
+            $current_pass = $_POST['current_password'] ?? '';
+            $new_pass = $_POST['new_password'] ?? '';
+            $confirm_pass = $_POST['confirm_password'] ?? '';
 
             // 1. Lấy user từ DB
             $user = $this->userModel->find('users', $id);
             if (!$user) {
-                die("Lỗi: Không tìm thấy User có ID = $id trong Database.");
+                echo "<script>alert('Lỗi: Không tìm thấy tài khoản người dùng!'); window.location.href='index.php?controller=auth&action=profile';</script>";
+                return;
             }
-            echo "DEBUG: Đã tìm thấy user: " . $user['email'] . "<br>";
 
-            // 2. Kiểm tra pass cũ
-            // Lưu ý: Nếu DB lưu pass thường (chưa mã hóa), dòng này sẽ sai.
+            // 2. Kiểm tra mật khẩu cũ
             if (!password_verify($current_pass, $user['password'])) {
-                echo "DEBUG: Mật khẩu trong DB: " . $user['password'] . "<br>";
-                echo "DEBUG: Mật khẩu bạn nhập: " . $current_pass . "<br>";
-                die("Lỗi: password_verify trả về False -> Mật khẩu cũ không khớp!");
+                echo "<script>alert('Mật khẩu hiện tại không chính xác!'); window.location.href='index.php?controller=auth&action=profile';</script>";
+                return;
             }
-            echo "DEBUG: Mật khẩu cũ khớp!<br>";
 
-            // 3. Kiểm tra nhập lại
+            // 3. Kiểm tra mật khẩu mới và xác nhận mật khẩu
+            if (empty($new_pass) || strlen($new_pass) < 6) {
+                echo "<script>alert('Mật khẩu mới phải có ít nhất 6 ký tự!'); window.location.href='index.php?controller=auth&action=profile';</script>";
+                return;
+            }
+
             if ($new_pass !== $confirm_pass) {
-                die("Lỗi: Mật khẩu xác nhận không trùng khớp.");
+                echo "<script>alert('Mật khẩu xác nhận không trùng khớp!'); window.location.href='index.php?controller=auth&action=profile';</script>";
+                return;
             }
 
             // 4. Update
@@ -188,10 +189,9 @@ class AuthController extends BaseController {
             $result = $this->userModel->updatePassword($id, $new_pass_hash);
 
             if ($result) {
-                echo "Thành công! Đang chuyển hướng...";
                 echo "<script>alert('Đổi mật khẩu thành công!'); window.location.href='index.php?controller=auth&action=profile';</script>";
             } else {
-                die("Lỗi: Không thể update vào Database (Lỗi SQL).");
+                echo "<script>alert('Đổi mật khẩu thất bại, vui lòng thử lại sau!'); window.location.href='index.php?controller=auth&action=profile';</script>";
             }
         }
     }

@@ -42,9 +42,15 @@
             <hr>
 
             <div class="d-flex align-items-center gap-3 mb-4">
-                <a href="index.php?controller=cart&action=add&id=<?php echo $product['id']; ?>" class="btn btn-primary btn-lg px-4">
-                    <i class="fas fa-shopping-cart me-2"></i> Thêm vào giỏ hàng
-                </a>
+                <?php if (($product['stock_quantity'] ?? 0) > 0): ?>
+                    <a href="index.php?controller=cart&action=add&id=<?php echo $product['id']; ?>" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-shopping-cart me-2"></i> Thêm vào giỏ hàng
+                    </a>
+                <?php else: ?>
+                    <button class="btn btn-secondary btn-lg px-4" disabled>
+                        <i class="fas fa-ban me-2"></i> Tạm hết hàng
+                    </button>
+                <?php endif; ?>
                 <a href="index.php?controller=contact" class="btn btn-outline-secondary btn-lg">
                    <i class="fas fa-phone"></i> Liên hệ tư vấn
                 </a>

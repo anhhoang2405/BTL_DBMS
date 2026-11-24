@@ -27,10 +27,10 @@ class AdminProductController extends BaseController {
     // Xử lý lưu sản phẩm mới (Có upload ảnh)
     public function store() {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $name = $_POST['name'];
-            $price = $_POST['price'];
-            $desc = $_POST['description'];
-            $content = $_POST['content'];
+            $name = $_POST['name'] ?? '';
+            $price = $_POST['price'] ?? 0;
+            $desc = $_POST['description'] ?? '';
+            $content = $_POST['content'] ?? '';
             
             // Xử lý upload ảnh
             $imageName = $this->handleUpload($_FILES['image']);
@@ -39,6 +39,7 @@ class AdminProductController extends BaseController {
             $this->productModel->addProduct($name, $price, $desc, $content, $imageName);
             
             header("Location: index.php?controller=adminProduct&action=index");
+            exit();
         }
     }
 
@@ -70,7 +71,7 @@ class AdminProductController extends BaseController {
                 if ($newImage) {
                     $imageName = $newImage;
                     // Xóa ảnh cũ đi cho đỡ rác server
-                    if (file_exists("./assets/uploads/" . $oldProduct['image'])) {
+                    if (!empty($oldProduct['image']) && file_exists("./assets/uploads/" . $oldProduct['image'])) {
                         unlink("./assets/uploads/" . $oldProduct['image']);
                     }
                 }
@@ -89,7 +90,7 @@ class AdminProductController extends BaseController {
         $product = $this->productModel->getProductById($id);
         
         // Xóa file ảnh vật lý
-        if ($product['image'] && file_exists("./assets/uploads/" . $product['image'])) {
+        if (!empty($product['image']) && file_exists("./assets/uploads/" . $product['image'])) {
             unlink("./assets/uploads/" . $product['image']);
         }
 

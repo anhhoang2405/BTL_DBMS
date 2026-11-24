@@ -11,7 +11,7 @@ SET time_zone = "+07:00";
 --
 -- Database: `database`
 --
-CREATE DATABASE IF NOT EXISTS `database` DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+CREATE DATABASE IF NOT EXISTS `database` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `database`;
 
 -- --------------------------------------------------------
@@ -123,7 +123,10 @@ CREATE TABLE IF NOT EXISTS `inventory_receipts` (
   `created_by` int(11) DEFAULT 1,
   `created_at` timestamp DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
-  CONSTRAINT `fk_inventory_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE
+  KEY `product_id` (`product_id`),
+  KEY `created_by` (`created_by`),
+  CONSTRAINT `fk_inventory_product` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_inventory_user` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Dữ liệu mẫu Products

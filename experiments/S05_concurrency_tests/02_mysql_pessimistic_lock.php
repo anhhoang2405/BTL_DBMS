@@ -2,19 +2,17 @@
 /**
  * ============================================================================
  * S05: CONCURRENCY CONTROL (ĐIỀU KHIỂN ĐỒNG THỜI)
- * HỆ QUẢN TRỊ CSDL: MySQL 8.x (Quan hệ - SQL)
- * BÀI THỬ NGHIỆM 02: KHÓA BI QUAN MỨC DÒNG (SELECT ... FOR UPDATE - CHUẨN ACID)
+ * 02: KHÓA BI QUAN MỨC DÒNG (SELECT ... FOR UPDATE - CHUẨN ACID)
  * 
  * [LỆNH CHẠY TERMINAL]:
- * Từ thư mục The-Greenmart-Vietnam:
- *   C:\xampp\php\php.exe concurrency_tests/02_mysql_pessimistic_lock.php
+ *   C:\xampp\php\php.exe experiments/S05_concurrency_tests/02_mysql_pessimistic_lock.php
  * 
  * [KẾT QUẢ MONG ĐỢI]:
  * Đúng 10 người mua được, 10 người bị chặn an toàn, tồn kho về chuẩn 0.
  * ============================================================================
  */
 
-require_once __DIR__ . '/../config/database.php';
+require_once file_exists(__DIR__ . '/../../config/database.php') ? __DIR__ . '/../../config/database.php' : __DIR__ . '/../config/database.php';
 
 // --- CHẾ ĐỘ TIẾN TRÌNH CON (WORKER) ---
 if (isset($argv[1]) && $argv[1] === '--worker') {

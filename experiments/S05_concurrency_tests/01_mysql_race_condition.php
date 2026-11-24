@@ -2,19 +2,17 @@
 /**
  * ============================================================================
  * S05: CONCURRENCY CONTROL (ĐIỀU KHIỂN ĐỒNG THỜI)
- * HỆ QUẢN TRỊ CSDL: MySQL 8.x (Quan hệ - SQL)
- * BÀI THỬ NGHIỆM 01: TRANH CHẤP TÀI NGUYÊN (RACE CONDITION / OVER-SELLING)
+ * 01: TRANH CHẤP TÀI NGUYÊN (RACE CONDITION / OVER-SELLING)
  * 
  * [LỆNH CHẠY TERMINAL]:
- * Từ thư mục The-Greenmart-Vietnam:
- *   C:\xampp\php\php.exe concurrency_tests/01_mysql_race_condition.php
+ *   C:\xampp\php\php.exe experiments/S05_concurrency_tests/01_mysql_race_condition.php
  * 
  * [KẾT QUẢ MONG ĐỢI]:
  * Tồn kho ban đầu = 10, 20 khách mua đồng thời -> Bán được 13-15 đơn, kho bị ÂM.
  * ============================================================================
  */
 
-require_once __DIR__ . '/../config/database.php';
+require_once file_exists(__DIR__ . '/../../config/database.php') ? __DIR__ . '/../../config/database.php' : __DIR__ . '/../config/database.php';
 
 // --- CHẾ ĐỘ TIẾN TRÌNH CON (WORKER) ---
 if (isset($argv[1]) && $argv[1] === '--worker') {

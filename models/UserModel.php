@@ -52,8 +52,8 @@ class UserModel extends BaseModel {
                 'id' => $id
             ]);
         } catch (PDOException $e) {
-            echo "Lỗi SQL: " . $e->getMessage();
-            die();
+            error_log("UserModel::updatePassword error: " . $e->getMessage());
+            return false;
         }
     }
 }
