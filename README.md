@@ -85,12 +85,13 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
 │   ├── client/       # Giao diện trang khách hàng
 │   └── layouts/      # Header và Footer dùng chung
 │
-├── experiments/      # Chứa toàn bộ 5 chuyên đề thực nghiệm đối chứng CSDL (MySQL vs Neo4j)
+├── experiments/      # Chứa toàn bộ 6 chuyên đề thực nghiệm đối chứng CSDL (MySQL vs Neo4j)
 │   ├── S01_storage_tests/          # N1: Lưu trữ và Quản lý dữ liệu (InnoDB Page 16KB vs Neo4j Record Store)
 │   ├── S02_indexing_tests/         # N2: Chỉ mục (B+Tree Range Scan vs Neo4j Range Index)
 │   ├── S03_transaction_tests/      # N3: Giao dịch ACID (Commit, Rollback lỗi, Hủy đơn hoàn kho)
 │   ├── S04_query_processing_tests/ # N4: Xử lý truy vấn & Gợi ý sản phẩm đồ thị (Graph Recommendation)
-│   └── S05_concurrency_tests/      # N5: Điều khiển tương tranh (Race Condition vs Pessimistic/Node Lock)
+│   ├── S05_concurrency_tests/      # N5: Điều khiển tương tranh (Race Condition vs Pessimistic/Node Lock)
+│   └── S06_recovery_tests/         # Sao lưu & Phục hồi (Logical Backup mysqldump vs Physical neo4j-admin dump)
 │
 ├── index.php         # Entry point (Router chính của ứng dụng)
 └── database.sql     # File xuất Database để import

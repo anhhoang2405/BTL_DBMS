@@ -109,7 +109,7 @@ class AdminProductController extends BaseController {
             $targetFile = $targetDir . $fileName;
             
             $fileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-            $allowed = ['jpg', 'jpeg', 'png', 'gif'];
+            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 
             if (in_array($fileType, $allowed)) {
                 if (move_uploaded_file($file["tmp_name"], $targetFile)) {

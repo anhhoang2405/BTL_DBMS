@@ -118,7 +118,7 @@ class AdminPostController extends BaseController {
             
             // Kiểm tra đuôi file
             $fileType = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
-            if (in_array($fileType, ['jpg', 'jpeg', 'png'])) {
+            if (in_array($fileType, ['jpg', 'jpeg', 'png', 'gif', 'webp'])) {
                 if (move_uploaded_file($file["tmp_name"], $targetFile)) {
                     return $fileName;
                 }

@@ -32,7 +32,8 @@
                     </div>
                     
                     <label class="form-label">Chọn ảnh mới (Nếu muốn thay đổi)</label>
-                    <input type="file" class="form-control" name="image">
+                    <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp,.gif">
+                    <small class="form-hint">Chỉ chấp nhận file .jpg, .png, .jpeg, .webp, .gif</small>
                 </div>
 
                 <div class="mb-3">

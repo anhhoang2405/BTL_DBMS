@@ -69,17 +69,16 @@ INSERT INTO n4_order_details (order_id, product_id, quantity)
 WITH RECURSIVE seq AS (
     SELECT 1 AS n UNION ALL SELECT n + 1 FROM seq WHERE n < 500
 )
-SELECT n, 1 + MOD(n * 3, 30), 1 FROM seq
+SELECT n, 1 + MOD(n, 30), 1 FROM seq
 UNION ALL
-SELECT n, 1 + MOD(n * 3 + 1, 30), 2 FROM seq
+SELECT n, 1 + MOD(n + 1, 30), 2 FROM seq
 UNION ALL
-SELECT n, 1 + MOD(n * 3 + 2, 30), 1 FROM seq;
+SELECT n, 1 + MOD(n + 2, 30), 1 FROM seq;
 
 ANALYZE TABLE n4_users, n4_products, n4_orders, n4_order_details;
 
 -- ============================================================================
 -- PHẦN 2: TRUY VẤN GỢI Ý BẰNG SQL PHỨC TẠP (COLLABORATIVE FILTERING)
--- Yêu cầu Q07: Dùng Subquery NOT EXISTS loại trừ sản phẩm User #1 đã từng mua
 -- Nghiệp vụ: "Những người cùng mua sản phẩm với User #1 cũng đã mua sản phẩm nào khác nhiều nhất?"
 -- ============================================================================
 
@@ -99,7 +98,6 @@ JOIN n4_order_details rec_details ON other_orders.id = rec_details.order_id
 JOIN n4_products rec_p ON rec_details.product_id = rec_p.id
 WHERE my_orders.user_id = 1
   AND other_orders.user_id <> 1
-  -- Yêu cầu Q07: Subquery NOT EXISTS loại bỏ các sản phẩm mà User #1 đã từng mua
   AND NOT EXISTS (
       SELECT 1 
       FROM n4_orders o2

@@ -30,7 +30,7 @@ if (isset($argv[1]) && $argv[1] === '--worker') {
         $stmt = $conn->query("SELECT stock_quantity FROM products WHERE id = $productId FOR UPDATE");
         $currentStock = $stmt->fetch(PDO::FETCH_ASSOC)['stock_quantity'] ?? 0;
 
-        usleep(20000); 
+        // usleep(20000); 
 
         if ($currentStock > 0) {
             $conn->exec("UPDATE products SET stock_quantity = stock_quantity - 1 WHERE id = $productId");

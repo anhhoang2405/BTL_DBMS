@@ -105,7 +105,8 @@ CREATE TABLE IF NOT EXISTS `products` (
   `content` longtext DEFAULT NULL,
   `image` varchar(255) DEFAULT NULL,
   `created_at` timestamp DEFAULT current_timestamp(),
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `idx_price` (`price`) 
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------

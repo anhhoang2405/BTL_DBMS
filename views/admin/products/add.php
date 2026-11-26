@@ -21,8 +21,8 @@
 
                 <div class="mb-3">
                     <label class="form-label">Hình ảnh</label>
-                    <input type="file" class="form-control" name="image" required>
-                    <small class="form-hint">Chỉ chấp nhận file .jpg, .png, .jpeg, .webp</small>
+                    <input type="file" class="form-control" name="image" accept=".jpg,.jpeg,.png,.webp,.gif" required>
+                    <small class="form-hint">Chỉ chấp nhận file .jpg, .png, .jpeg, .webp, .gif</small>
                 </div>
 
                 <div class="mb-3">
