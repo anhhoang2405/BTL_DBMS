@@ -48,14 +48,14 @@ Dự án được chia thành 2 phần chính: **Trang Khách hàng (Client)** v
    * Chọn tab **Import**, tải lên file `database.sql` (nằm trong thư mục gốc của dự án) và bấm **Import**.
 
 3. **Cấu hình Kết nối (Config):**
-   * Mở file `config/database.php`.
-   * Kiểm tra và thay đổi thông tin kết nối cho phù hợp với máy của bạn:
-     ```php
-     private $host = "localhost";
-     private $db_name = "database";
-     private $username = "root";
-     private $password = ""; // Mặc định của XAMPP là rỗng
+   * Sao chép file `.env.example` thành `.env` ngay tại thư mục gốc dự án (file `config/database.php` và các script Neo4j sẽ tự động nạp cấu hình từ `.env`):
+     ```env
+     DB_HOST=127.0.0.1:3306
+     DB_NAME=database
+     DB_USER=root
+     DB_PASS=
      ```
+   * *(Tùy chọn)* Chỉnh sửa thêm thông tin `NEO4J_HOST`, `NEO4J_PORT`, `NEO4J_USER`, `NEO4J_PASS` trong `.env` nếu chạy thực nghiệm Neo4j.
 
 4. **Khởi chạy Website:**
    * Truy cập trang khách hàng: `http://localhost/The-Greenmart-Vietnam/index.php`

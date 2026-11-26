@@ -2,10 +2,10 @@
 /**
  * ============================================================================
  * S06: BACKUP & RECOVERY (SAO LƯU VÀ PHỤC HỒI DỮ LIỆU)
- * 01: THỰC NGHIỆM LOGICAL BACKUP (MYSQLDUMP) & MÔ PHỎNG KHÔI PHỤC SAU SỰ CỐ
+ * 03: THỰC NGHIỆM LOGICAL BACKUP (MYSQLDUMP) & MÔ PHỎNG KHÔI PHỤC SAU SỰ CỐ
  *
  * [LỆNH CHẠY TERMINAL]:
- *   C:\xampp\php\php.exe experiments/S06_recovery_tests/01_mysql_backup_recovery.php
+ *   C:\xampp\php\php.exe experiments/S06_recovery_tests/03_mysql_backup_recovery.php
  *
  * [KỊCH BẢN THỰC NGHIỆM]:
  *   1. Tạo DB thử nghiệm độc lập `greenmart_s06_recovery_demo` với 5.000 sản phẩm.
